@@ -1,73 +1,75 @@
 /* =========================================================================
-   Kaushika Wijerathne — academic one-pager
-   Palette and type follow a warm-ivory / terracotta system.
+   Kaushika Wijerathne — one viewport, five cards, no page scroll.
+
+   Structure
+   ---------
+   The page is exactly one screen tall. The five projects are an exclusive
+   accordion (<details name="paper">), so only one body is ever open and the
+   stack cannot outgrow the viewport. The open body takes the leftover height
+   and splits into columns on wide screens; `overflow-y: auto` on it is a
+   safety valve for very short windows, not the normal reading mode.
+
+   Palette — "lichen on wet stone"
+   -------------------------------
+   Ground is a cool pale sage rather than a warm ivory, inks carry a green
+   cast rather than a neutral grey, and there are two accents doing different
+   jobs: a deep viridian for anything interactive, and a muted brass for
+   numerals and metadata. Dark mode is the same scheme read at night — a
+   damp forest floor, not an inverted document.
    ========================================================================= */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --paper: #faf9f5;
-  --paper-2: #f2f0e8;
-  --paper-3: #ebe8dd;
+  /* ground */
+  --paper: #edf0e9;
+  --paper-2: #e3e7dc;
+  --paper-3: #d8ddd0;
 
-  /* Ink */
-  --ink: #141413;
-  --ink-2: #3d3c38;
-  --ink-3: #5f5e58;
-  --ink-4: #6f6e68;
+  /* ink, green-cast rather than neutral */
+  --ink: #171d18;
+  --ink-2: #39423a;
+  --ink-3: #5e675f;
 
-  /* Rules */
-  --line: #e2dfd4;
-  --line-2: #d1cec1;
+  /* rules */
+  --line: #d2d8c9;
+  --line-2: #bbc3b1;
 
-  /* Accent */
-  --accent: #c15f3c;
-  --accent-ink: #a84b2c;
-  --accent-soft: #d97757;
-  --accent-wash: #f6ece6;
+  /* viridian: interaction */
+  --accent: #1f6b5c;
+  --accent-ink: #185948;
 
-  --focus: #1a6fd4;
+  /* brass: numerals and metadata */
+  --brass: #9a7429;
 
-  /* botanical line work */
-  --ornament: rgba(193, 95, 60, 0.62);
-  --ornament-soft: rgba(193, 95, 60, 0.5);
+  --focus: #1c5fa8;
 
-  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
-
-  --measure: 42rem;
-  --gutter: 7.5rem;
-  --spine-gap: 2.5rem;
-  --radius: 0.625rem;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --paper: #262624;
-    --paper-2: #1f1e1d;
-    --paper-3: #30302d;
+    --paper: #151a16;
+    --paper-2: #1d241e;
+    --paper-3: #262e27;
 
-    --ink: #f5f4ee;
-    --ink-2: #d7d5cb;
-    --ink-3: #a5a39a;
-    --ink-4: #9a988f;
+    --ink: #e7ece4;
+    --ink-2: #c2cabf;
+    --ink-3: #8d978c;
 
-    --line: #3b3a36;
-    --line-2: #4c4b45;
+    --line: #2b332c;
+    --line-2: #3b453c;
 
-    --accent: #e08a6b;
-    --accent-ink: #eaa284;
-    --accent-soft: #d97757;
-    --accent-wash: #33291f;
+    --accent: #6cbfa6;
+    --accent-ink: #8ad5bc;
+
+    --brass: #d2a95f;
 
     --focus: #7fb4ff;
-
-    --ornament: rgba(224, 138, 107, 0.58);
-    --ornament-soft: rgba(224, 138, 107, 0.46);
   }
 }
 
@@ -77,1065 +79,334 @@
   box-sizing: border-box;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html,
+body {
+  height: 100%;
+  overflow: hidden; /* the page itself never scrolls */
 }
 
 body {
   margin: 0;
-  min-height: 100svh;
-  background-color: var(--paper);
   color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.66;
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Two very wide, very low-contrast washes: the ground reads like damp
+     stone rather than flat fill, with no image and no extra paint layer. */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 12% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 100% 100%, color-mix(in srgb, var(--brass) 8%, transparent), transparent 58%);
+  background-attachment: fixed;
 }
 
-/* Paper grain — the faint tooth that keeps flat ivory from reading as plastic.
-   Deliberately no mix-blend-mode: a blended full-viewport fixed layer forces the
-   whole page to re-composite on every scroll frame, and over a light ground the
-   plain overlay is visually indistinguishable. */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.26'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme: dark) {
-  .grain {
-    opacity: 0.22;
-  }
-}
-
-/* ── Links ──────────────────────────────────────────────────────────────── */
-
-a {
-  color: var(--ink);
-  text-decoration-line: underline;
-  text-decoration-color: var(--accent-soft);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: color 0.18s ease, text-decoration-color 0.18s ease;
-}
-
-a:hover {
-  color: var(--accent-ink);
-  text-decoration-color: var(--accent-ink);
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-}
-
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-  padding: 0.6rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-decoration: none;
-  border-radius: var(--radius);
-}
-
-/* ── Top bar ────────────────────────────────────────────────────────────── */
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-bottom: 1px solid var(--line);
-  background-color: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: saturate(140%) blur(12px);
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
-}
-
-@supports not (background-color: color-mix(in srgb, red 50%, transparent)) {
-  .topbar {
-    background-color: var(--paper);
-  }
-}
-
-.topbar-inner {
+main {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  max-width: 72rem;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 64rem;
   margin: 0 auto;
-  padding: 0.75rem clamp(1.25rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 3.5vh, 2.75rem) clamp(1rem, 4vw, 2.5rem);
+  gap: clamp(0.9rem, 2.5vh, 1.75rem);
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+/* ── header ──────────────────────────────────────────────────────────── */
+
+header {
   flex: none;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.wordmark-glyph {
-  color: var(--accent);
-  font-size: 0.8em;
-  transform: translateY(-0.04em);
-}
-
-.topnav {
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
-          mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
-}
-
-.topnav::-webkit-scrollbar {
-  display: none;
-}
-
-.topnav ul {
-  display: flex;
-  gap: 1.35rem;
-  margin: 0;
-  padding: 0 0.75rem;
-  list-style: none;
-}
-
-.topnav a {
-  display: block;
-  padding: 0.15rem 0;
-  color: var(--ink-3);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  text-decoration: none;
-  border-bottom: 1.5px solid transparent;
-}
-
-.topnav a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--accent-soft);
-}
-
-.topnav a[aria-current="true"] {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
-}
-
-.topnav a.topnav-cv {
-  color: var(--accent-ink);
-}
-
-/* ── Shell ──────────────────────────────────────────────────────────────── */
-
-.shell {
-  position: relative;
-  z-index: 1;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 clamp(1.25rem, 5vw, 3rem);
-}
-
-/* ── Masthead ───────────────────────────────────────────────────────────── */
-
-.masthead {
-  display: grid;
-  gap: clamp(2rem, 5vw, 3.5rem);
-  padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
-  border-bottom: 1px solid var(--line);
-}
-
-@media (min-width: 52rem) {
-  .masthead {
-    grid-template-columns: minmax(0, 1fr) 12rem;
-    align-items: start;
-  }
-}
-
-/* Above the spine breakpoint the masthead joins the same grid as every band,
-   so the name, the section titles and the body copy share one left edge. */
-@media (min-width: 62rem) {
-  .masthead {
-    grid-template-columns: var(--gutter) minmax(0, 1fr) 12rem;
-    column-gap: var(--spine-gap);
-  }
-
-  .masthead-copy {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .portrait {
-    grid-column: 3;
-    grid-row: 1;
-    margin-left: 1.5rem;
-  }
-}
-
-.kicker {
-  margin: 0 0 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
 }
 
 h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5.8vw, 3.75rem);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.6vw, 2.75rem);
+  font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.014em;
   color: var(--ink);
+  /* Fraunces' optical-size and "wonk" axes: at display size, let the
+     terminals and the italic-g do what they were drawn to do. */
+  font-variation-settings: "opsz" 120, "SOFT" 28, "WONK" 1;
+}
+
+.lede {
+  margin: 0.45rem 0 0;
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.1vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--ink-2);
+  font-variation-settings: "opsz" 20, "SOFT" 40, "WONK" 1;
   text-wrap: balance;
 }
 
-.standfirst {
-  max-width: 30ch;
-  margin: 1.1rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.125rem, 2.4vw, 1.4rem);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.42;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-
-.vitals {
-  display: grid;
-  gap: 0.55rem;
-  max-width: var(--measure);
-  margin: 2rem 0 0;
-  padding: 1.25rem 0 0;
-  border-top: 1px solid var(--line);
-}
-
-.vitals > div {
-  display: grid;
-  gap: 0.1rem 1rem;
-}
-
-@media (min-width: 34rem) {
-  .vitals > div {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-  }
-}
-
-.vitals dt {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  padding-top: 0.28em;
-}
-
-.vitals dd {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-2);
-}
-
-/* No interpunct separators: with flex-wrap they land at the start of a wrapped
-   line. The per-link underlines already delimit the items. */
-.contact-rail {
+.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9375rem;
-}
-
-.portrait {
-  margin: 0;
-  order: -1;
-}
-
-@media (min-width: 52rem) {
-  .portrait {
-    order: 0;
-    padding-top: 0.6rem;
-  }
-}
-
-.portrait img {
-  display: block;
-  width: clamp(7rem, 26vw, 12rem);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 1rem;
-  border: 1px solid var(--line);
-  background: var(--paper-2);
-  filter: saturate(0.94);
-}
-
-/* ── Bands (sections) ───────────────────────────────────────────────────── */
-
-.band {
-  display: grid;
-  gap: 1rem;
-  padding: clamp(2.75rem, 6vw, 4.25rem) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-@media (min-width: 62rem) {
-  .band {
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    gap: 0 var(--spine-gap);
-  }
-}
-
-.band-label {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-}
-
-@media (min-width: 62rem) {
-  .band-label {
-    position: sticky;
-    top: 5rem;
-    display: block;
-    align-self: start;
-    padding-top: 0.55rem;
-  }
-}
-
-.band-label .num {
-  color: var(--accent);
-}
-
-@media (min-width: 62rem) {
-  .band-label .num {
-    display: block;
-    margin-bottom: 0.35rem;
-  }
-}
-
-.band-body {
-  min-width: 0;
-  max-width: var(--measure);
-}
-
-.band-title {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3.4vw, 2.05rem);
-  font-weight: 400;
-  line-height: 1.16;
-  letter-spacing: -0.018em;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.band-lede {
-  margin: 0 0 2rem;
-  font-size: 1rem;
-  color: var(--ink-3);
-  text-wrap: pretty;
-}
-
-.prose p {
-  margin: 0 0 1.05rem;
-  text-wrap: pretty;
-}
-
-.prose p:last-child {
-  margin-bottom: 0;
-}
-
-/* ── Reveal ─────────────────────────────────────────────────────────────── */
-
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ── Research interests ─────────────────────────────────────────────────── */
-
-.interests {
-  display: grid;
-  gap: 1.75rem 2.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: interest;
-}
-
-@media (min-width: 42rem) {
-  .interests {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.interests li {
-  counter-increment: interest;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
-.interests h3 {
-  display: flex;
-  gap: 0.55rem;
-  margin: 0 0 0.35rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-}
-
-.interests h3::before {
-  content: counter(interest, decimal-leading-zero);
-  flex: none;
+  gap: 0.35rem 1.1rem;
+  margin: 0.8rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--accent);
-  padding-top: 0.1em;
+  letter-spacing: 0.02em;
 }
 
-.interests p {
-  margin: 0;
-  padding-left: 1.85rem;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-  text-wrap: pretty;
-}
+/* ── links ───────────────────────────────────────────────────────────── */
 
-/* ── Entries (publications, projects) ───────────────────────────────────── */
-
-.entry {
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
-}
-
-.entry + .entry {
-  margin-top: 2.5rem;
-}
-
-.entry p {
-  text-wrap: pretty;
-}
-
-.entry > p {
-  margin: 0 0 1rem;
-}
-
-.entry-head h3 {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.34;
-  letter-spacing: -0.008em;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.entry-head h3 a {
-  text-decoration-color: var(--line-2);
-}
-
-.entry-meta {
-  margin: 0.35rem 0 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--ink-4);
-}
-
-.entry-tagline {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.entry-quiet {
-  color: var(--ink-4);
-}
-
-.entry-quiet .entry-head h3 {
-  color: var(--ink-3);
-}
-
-.inline-link {
-  margin-left: 0.5rem;
-  white-space: nowrap;
+a {
   color: var(--accent-ink);
-  text-decoration-color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-/* Chips */
+a:hover {
+  text-decoration-color: var(--accent);
+}
 
-.chips {
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── card stack ───────────────────────────────────────── */
+
+.cards {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1.15rem !important;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.24rem 0.6rem;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-3);
-}
-
-.chip-live {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-wash);
-  color: var(--accent-ink);
-}
-
-.chip .dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* Split columns */
-
-.split {
-  display: grid;
-  gap: 1.5rem 2rem;
-  margin: 1.75rem 0;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
-}
-
-@media (min-width: 40rem) {
-  .split {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.micro-label {
-  margin: 0 0 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-}
-
-.tick-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-}
-
-.tick-list li {
-  position: relative;
-  margin-bottom: 0.55rem;
-  padding-left: 1.05rem;
-  text-wrap: pretty;
-}
-
-.tick-list li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tags li {
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  background: var(--paper-2);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--ink-3);
-}
-
-/* Code sample */
-
-.sample {
-  margin: 1.75rem 0 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper-2);
+  flex-direction: column;
+  gap: 0.45rem;
   overflow: hidden;
 }
 
-.sample figcaption {
-  padding: 0.55rem 0.95rem;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-}
-
-.sample pre {
+/* The radio drives everything and is never seen. It stays in the flow as a
+   zero-size item so the `:checked + .card` sibling selector works. */
+.toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
   margin: 0;
-  padding: 1rem 0.95rem;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: var(--ink-2);
-  tab-size: 2;
 }
 
-/* Definition tiers */
-
-.tiers {
-  display: grid;
-  gap: 0;
-  margin: 0.35rem 0 1.5rem;
+.card {
+  flex: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--paper-2) 70%, transparent);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.tiers > div {
-  display: grid;
-  gap: 0.1rem 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--line);
+.card:hover {
+  border-color: var(--line-2);
 }
 
-.tiers > div:first-child {
-  border-top: 1px solid var(--line);
+/* Zero basis, not `auto`: at `auto` the open card's hypothetical size is its
+   full text height and the column would overflow instead of shrinking it. */
+.toggle:checked + .card {
+  flex: 1 1 0;
+  border-color: var(--line-2);
+  background: var(--paper-2);
 }
 
-@media (min-width: 34rem) {
-  .tiers > div {
-    grid-template-columns: 10rem minmax(0, 1fr);
-  }
-
-  .tiers-wide > div {
-    grid-template-columns: 15rem minmax(0, 1fr);
-  }
+/* the open card is marked by a viridian spine, not a rotating chevron */
+.toggle:checked + .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 0.375rem 0 0 0.375rem;
+  background: var(--accent);
 }
 
-.tiers dt {
+.summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex: none;
+  padding: 0.7rem 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.summary:hover .t {
+  color: var(--accent-ink);
+}
+
+.toggle:focus-visible + .card .summary {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 0.375rem;
+}
+
+.n {
+  flex: none;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  padding-top: 0.15em;
+  font-weight: 500;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
 }
 
-.tiers dd {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-}
-
-/* ── Essays ─────────────────────────────────────────────────────────────── */
-
-.essays {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.essays li {
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
-}
-
-.essays li + li {
-  margin-top: 2.25rem;
-}
-
-.essays .entry-meta {
-  margin: 0 0 0.5rem;
-}
-
-.essays h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+.t {
+  flex: 1 1 auto;
+  /* Without this the title's min-content width is its longest word and the
+     status column wins the squeeze, wrapping the title one word per line. */
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.9375rem, 1.9vw, 1.0625rem);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.26;
   color: var(--ink);
+  font-variation-settings: "opsz" 18, "SOFT" 30, "WONK" 0;
   text-wrap: balance;
 }
 
-.essays h3 a {
-  text-decoration-color: color-mix(in srgb, var(--accent-soft) 55%, transparent);
-}
-
-.essay-sub {
-  margin: 0.35rem 0 0.75rem;
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-style: italic;
-  font-weight: 300;
+.s {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
   color: var(--ink-3);
+  white-space: nowrap;
 }
 
-.essays li > p:last-child {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-  text-wrap: pretty;
+/* Narrow screens: the status line is secondary, and keeping it would cost the
+   title the row. Below the two-column breakpoint it goes. */
+@media (max-width: 52rem) {
+  .s {
+    display: none;
+  }
 }
 
-/* ── CV list ────────────────────────────────────────────────────────────── */
-
-.cv-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cv-list li {
-  display: grid;
-  gap: 0.35rem 2rem;
-  padding: 1.35rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.cv-list li:last-child {
+.toggle:checked + .card .summary {
   border-bottom: 1px solid var(--line);
 }
 
-@media (min-width: 40rem) {
-  .cv-list li {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-  }
-}
+/* ── card body ────────────────────────────────────────── */
 
-.cv-period {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-4);
-  padding-top: 0.2em;
-}
-
-.cv-body h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-}
-
-.cv-org {
-  margin: 0.1rem 0 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--accent-ink);
-}
-
-.cv-body p:last-child {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-  text-wrap: pretty;
-}
-
-/* ── Pull quote ─────────────────────────────────────────────────────────── */
-
-.pull {
-  position: relative;
-  margin: 2rem 0 0;
-  padding: 0 0 0 1.5rem;
-  border-left: 2px solid var(--accent);
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.5;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-
-/* ── Contact ────────────────────────────────────────────────────────────── */
-
-.band-contact {
-  padding-bottom: 0.5rem;
-  border-bottom: 0;
-}
-
-.band-contact .band-lede {
-  margin-bottom: 1.5rem;
-}
-
-.mailto {
-  margin: 0 0 1.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  word-break: break-word;
-}
-
-.mailto a {
-  color: var(--accent-ink);
-  text-decoration-color: color-mix(in srgb, var(--accent-soft) 50%, transparent);
-  text-underline-offset: 0.14em;
-}
-
-/* ── Footer ─────────────────────────────────────────────────────────────── */
-
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding: 2.25rem 0 3.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-4);
-}
-
-.foot p {
-  margin: 0;
-}
-
-.foot-meta {
-  color: var(--ink-4);
-}
-
-@media (min-width: 62rem) {
-  .foot {
-    max-width: calc(var(--gutter) + var(--spine-gap) + var(--measure));
-    padding-left: calc(var(--gutter) + var(--spine-gap));
-  }
-}
-
-
-/* ── Botanical line work ────────────────────────────────────────────────────
-   Each section carries a motif drawn from what that section is actually
-   about: the Nil Manel water lily for Sri Lanka, spatial sound ripples for
-   the research, a cochlear spiral for the audio work, a rhododendron for
-   West Virginia, and so on. All are decorative and aria-hidden.
-   ------------------------------------------------------------------------ */
-
-.ornament,
-.masthead-spray,
-.ridgeline {
-  color: var(--ornament);
-}
-
-.ornament svg,
-.masthead-spray svg,
-.ridgeline svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.ornament {
-  display: block;
-  flex: none;
-  width: 2.5rem;
-  margin-left: auto;
-  align-self: center;
-}
-
-@media (min-width: 62rem) {
-  .ornament {
-    width: 5.25rem;
-    margin: 1.35rem 0 0;
-    align-self: auto;
-  }
-}
-
-/* The tall margin illustration only exists where the gutter does. */
-.masthead-spray {
+.body {
   display: none;
 }
 
-@media (min-width: 62rem) {
-  .masthead-spray {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-    width: 5.5rem;
-    margin-top: 0.35rem;
+.toggle:checked + .card .body {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto; /* safety valve on very short windows */
+  padding: 0.9rem 0.95rem 0.9rem 1.05rem;
+  font-size: clamp(0.8125rem, 1.55vh, 0.9375rem);
+  line-height: 1.62;
+  color: var(--ink-3);
+}
+
+.body p {
+  margin: 0 0 0.7rem;
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+.body em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--brass) 14%, transparent);
+  padding: 0.05em 0.3em;
+  border-radius: 0.2em;
+}
+
+/* Wide screens read the whole card without scrolling by splitting it in two.
+
+   This is a grid rather than CSS multicol on purpose: in a fixed-height box
+   multicol fragments the text into however many columns it needs and lays the
+   extras outside the container, painting over the cards below. A grid with
+   `grid-auto-flow: column` and a fixed row count cannot do that — paragraphs
+   fill the first column top to bottom, then the second. */
+@media (min-width: 52rem) {
+  .toggle:checked + .card .body {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, min-content);
+    align-content: start;
+    gap: 0 2.25rem;
+  }
+
+  .body p {
+    max-width: none;
   }
 }
 
-.ridgeline {
-  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
-  color: var(--ornament-soft);
+/* ── footer ──────────────────────────────────────────────────────────── */
+
+footer {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
 }
 
-/* ── Draw-in ────────────────────────────────────────────────────────────────
-   Every path carries pathLength="1", so one normalised dash pattern makes any
-   path of any length draw itself from start to finish. Paths hold several
-   subpaths each, so the stroke sweeps petal by petal.
-   ------------------------------------------------------------------------ */
-
-.js .ornament[data-reveal],
-.js .masthead-spray[data-reveal],
-.js .ridgeline[data-reveal] {
-  opacity: 0;
-  transform: none;
+footer p {
+  margin: 0;
 }
 
-.js .ornament[data-reveal].is-in,
-.js .masthead-spray[data-reveal].is-in,
-.js .ridgeline[data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.55s ease;
+/* ── short windows: tighten everything ───────────────────────────────── */
+
+/* Laptop-class heights (~768px): claw back the ~20px that otherwise puts the
+   longest card one line over, so no card ever needs its scroll valve. */
+@media (max-height: 50rem) {
+  main {
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
+    gap: 1rem;
+  }
+
+  .toggle:checked + .card .body {
+    line-height: 1.55;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .body p {
+    margin-bottom: 0.6rem;
+  }
 }
 
-.js .ornament[data-reveal] path,
-.js .masthead-spray[data-reveal] path,
-.js .ridgeline[data-reveal] path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
+@media (max-height: 34rem) {
+  .lede {
+    display: none;
+  }
 
-.js .ornament[data-reveal].is-in path,
-.js .masthead-spray[data-reveal].is-in path,
-.js .ridgeline[data-reveal].is-in path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.7s cubic-bezier(0.33, 0.68, 0.35, 1);
-}
+  summary {
+    padding: 0.5rem 0.8rem;
+  }
 
-/* stagger the strokes so the form assembles rather than snapping in */
-.js [data-reveal].is-in path:nth-of-type(2) { transition-delay: 0.16s; }
-.js [data-reveal].is-in path:nth-of-type(3) { transition-delay: 0.32s; }
-.js [data-reveal].is-in path:nth-of-type(4) { transition-delay: 0.46s; }
-.js [data-reveal].is-in path:nth-of-type(5) { transition-delay: 0.58s; }
-.js [data-reveal].is-in path:nth-of-type(n + 6) { transition-delay: 0.68s; }
-
-/* the seed hearts and anthers land once their stems have drawn */
-.js .ornament[data-reveal] circle,
-.js .masthead-spray[data-reveal] circle {
-  opacity: 0;
-}
-
-.js .ornament[data-reveal].is-in circle,
-.js .masthead-spray[data-reveal].is-in circle {
-  opacity: 1;
-  transition: opacity 0.5s ease 0.95s;
+  .s {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .ornament[data-reveal] path,
-  .js .masthead-spray[data-reveal] path,
-  .js .ridgeline[data-reveal] path {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-
-  .js .ornament[data-reveal] circle,
-  .js .masthead-spray[data-reveal] circle {
-    opacity: 1;
-    transition: none;
-  }
-}
-
-/* ── Print ──────────────────────────────────────────────────────────────── */
-
-@media print {
-  .topbar,
-  .grain,
-  .portrait,
-  .ornament,
-  .masthead-spray,
-  .ridgeline {
-    display: none !important;
-  }
-
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 10.5pt;
-  }
-
-  .band,
-  .masthead {
-    break-inside: avoid;
-    border-color: #ccc;
-  }
-
-  .js [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  a {
-    text-decoration: none;
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

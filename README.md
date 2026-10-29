@@ -1,97 +1,79 @@
-# Kaushika Wijerathne portfolio
+# Kaushika Wijerathne
 
-A dependency-free, single-page academic site. The deployable artifact is `site/` —
-one `index.html`, one `styles.css`, no build step and no JavaScript framework.
+One page, one screen. No build step, no framework, no JavaScript.
 
-## Design system
+The deployable artifact is `site/`: `index.html`, `styles.css`, and the static
+assets beside them. GitHub Pages serves it from `main` via
+`.github/workflows/deploy.yml`.
 
-Warm ivory paper, near-black ink, and a single terracotta accent.
+## The constraint
+
+The page is exactly one viewport tall and **never scrolls**. Five research
+projects are a radio-driven accordion — one card open at a time, the open card
+taking whatever height the collapsed rows leave behind.
+
+Three details make that hold, and all three are easy to get wrong:
+
+- **Radio inputs, not `<details>`.** `<details>` wraps its content in an
+  anonymous slot that cannot be made a flex child, so an open card's body could
+  not be clamped to the space available and painted over the cards below it.
+  A hidden `:checked` radio plus a sibling `.card` puts the box tree under our
+  control. Arrow keys move between cards for free.
+- **`flex: 1 1 0` on the open card**, not `flex: 1 1 auto`. With an `auto`
+  basis the open card's hypothetical size is its full text height, and a column
+  flex container overflows rather than shrinking it back down.
+- **A grid, not CSS multicol, for the two-column body.** In a fixed-height box
+  `column-fill` lays the overflow columns *outside* the container. A grid with
+  `grid-auto-flow: column` and a fixed row count cannot: paragraphs fill the
+  first column top to bottom, then the second.
+
+`overflow: auto` on the card body is a safety valve, not the reading mode. It
+only engages on phones and on unusually short windows, where this much text
+cannot fit a fixed viewport; the page itself still does not scroll.
+
+## Content
+
+Every card is written in [ASD-STE100 Simplified Technical
+English](https://www.asd-ste100.org/) — the controlled language used for
+aircraft maintenance manuals. Short active sentences, one idea each, and the
+same word for the same thing every time. Keep it that way when editing.
+
+## Design
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Paper | `#faf9f5` | `#262624` |
-| Ink | `#141413` | `#f5f4ee` |
-| Accent | `#c15f3c` | `#e08a6b` |
-| Accent (small text) | `#a84b2c` | `#eaa284` |
+| Ground | `#edf0e9` | `#151a16` |
+| Card | `#e3e7dc` | `#1d241e` |
+| Ink | `#171d18` | `#e7ece4` |
+| Viridian (interaction) | `#1f6b5c` | `#6cbfa6` |
+| Brass (numerals, metadata) | `#9a7429` | `#d2a95f` |
 
-Type is a three-way pairing: **Newsreader** (serif) for display and pull copy,
-**Inter** for body and UI, **IBM Plex Mono** for the small uppercase metadata
-labels and section numerals.
+Lichen on wet stone: a cool sage ground rather than a warm ivory, inks with a
+green cast rather than neutral grey, and two accents doing separate jobs. Both
+schemes are driven entirely by `prefers-color-scheme`; there is no toggle.
 
-Layout is a single spine. Above `62rem` the page becomes a two-column grid — a
-sticky mono label in the left gutter, a `42rem` measure to its right — and the
-name, every section title and all body copy share one left edge. Below that
-breakpoint the labels sit inline above their sections.
+Type is **Fraunces** for display (its optical-size, `SOFT` and `WONK` axes are
+set per use), **Atkinson Hyperlegible** for body text, and **DM Mono** for
+numerals and metadata.
 
-Both colour schemes are driven entirely by `prefers-color-scheme`; there is no
-theme toggle and no stored preference.
+## Editing
 
-## Botanical line work
-
-Each section carries a motif in the left gutter, chosen for what that section
-is actually about rather than for decoration alone:
-
-| Section | Motif | Why |
-| --- | --- | --- |
-| Masthead | Flowering spray | Fills the tall empty gutter beside the name |
-| About | Nil Manel water lily | Sri Lanka's national flower |
-| Research | Spatial sound ripples | The spatial-audio work |
-| Publications | Cochlear spiral | The inner ear, and ET-AudioBench's subject |
-| Projects | Unfurling fern frond | A plan that opens up step by step |
-| Writing | Feather | Writing, and the FeederWatch bird counts |
-| Experience | Rhododendron | West Virginia's state flower |
-| Beyond | Seed head dispersing | Service and community science |
-| Contact | Flowering sprig | An open invitation |
-| Footer | Appalachian ridgelines | Morgantown |
-
-They are generated, not hand-drawn. `tools/ornaments.py` computes every form
-parametrically — logarithmic spirals, bezier-guided stems with leaves placed
-along the curve tangent, trig radials — then centres and scales each one to a
-common optical size, dividing stroke widths by the scale factor so the whole
-set keeps one line weight. `tools/bounds.py` checks nothing escapes its
-viewBox. `tools/integrate.py` inlines the result into `site/index.html`.
-
-To change them:
-
-```bash
-python tools/ornaments.py    # regenerate ornaments.json
-python tools/bounds.py       # confirm each fits its viewBox
-python tools/integrate.py    # inline into site/index.html
-```
-
-`integrate.py` only inserts into a page that has none, so revert
-`site/index.html` first or swap the markup by hand.
-
-Every ornament is `aria-hidden` decoration, inlined to avoid ten extra
-requests. Each path carries `pathLength="1"`, so one normalised
-`stroke-dasharray` makes any path draw itself in on scroll regardless of its
-real length; paths hold several subpaths each, so the stroke sweeps petal by
-petal. The whole effect is skipped under `prefers-reduced-motion` and hidden
-in print.
-
-## Preview
+Open `site/index.html` directly, or serve the folder:
 
 ```bash
 python -m http.server 4173 --directory site
 ```
 
-## Notes for future edits
+After any content change, confirm the constraint still holds. At 1440×900 and
+1366×768, open each card and check in the console that the body is not
+scrolling and the page is not either:
 
-- The paper grain is a fixed full-viewport overlay with **no** `mix-blend-mode`.
-  A blended layer at that size forces the whole page to re-composite on every
-  scroll frame; over a light ground the plain overlay looks the same.
-- `assets/og.jpg`, `favicon.ico`, `apple-icon.png` and `icon.svg` are all
-  generated from the same terracotta `K` monogram and ivory palette. Regenerate
-  them together if the palette changes.
-- Ornament colour comes from `--ornament` / `--ornament-soft`, tuned per
-  scheme. They sit inside the sticky gutter label, so they track down a long
-  section as a running marginal illustration.
-- Small mono labels use `--ink-4`, which is tuned to clear 4.5:1 against the
-  paper in both schemes. Don't lighten it without re-checking contrast.
-- Scroll reveals are gated behind a `.js` class on `<html>`, so the page renders
-  fully with JavaScript disabled, and are skipped under
-  `prefers-reduced-motion`.
+```js
+[...document.querySelectorAll('.toggle')].map(t => { t.checked = true; const b = t.nextElementSibling.querySelector('.body'); return b.scrollHeight - b.clientHeight })
+```
 
-## Deploy
+Every entry must be `0`. If one is not, the text is too long for the card —
+shorten it rather than letting it scroll.
 
-The GitHub Pages workflow publishes `site/` directly on push to `main`.
+Earlier versions of this site (a longer scrolling page, and the generated
+botanical line ornaments that went with it) are in the git history.
