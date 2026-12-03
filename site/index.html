@@ -1,267 +1,1073 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaushika Wijerathne</title>
+<meta name="description" content="Kaushika Wijerathne is an undergraduate researcher at West Virginia University. He tests whether language and multimodal models stay coherent in how they speak, interpret evidence, and express uncertainty.">
+<link rel="canonical" href="https://kaywijerathne.com/">
+<meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1115" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kaushika Wijerathne">
+<meta property="og:description" content="Undergraduate researcher, PEAK Language Lab, West Virginia University. PhD applicant for Fall 2027.">
+<meta property="og:url" content="https://kaywijerathne.com/">
+<meta property="og:image" content="https://kaywijerathne.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
-    <title>Kaushika Wijerathne</title>
-    <meta
-      name="description"
-      content="Kaushika Wijerathne studies whether AI systems know what they do not know. Five research projects, explained in Simplified Technical English."
-    />
-    <link rel="canonical" href="https://kaywijerathne.com/" />
+<!-- Theme is applied before first paint so there is no flash. -->
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("kw-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 
-    <meta name="theme-color" content="#edf0e9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151a16" media="(prefers-color-scheme: dark)" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
 
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-icon.png" />
+<style>
+/* =========================================================
+   1. TOKENS: edit colours and fonts here
+   ========================================================= */
+:root {
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Kaushika Wijerathne" />
-    <meta
-      property="og:description"
-      content="Whether AI systems know what they do not know. Five research projects, in plain words."
-    />
-    <meta property="og:url" content="https://kaywijerathne.com/" />
-    <meta property="og:image" content="https://kaywijerathne.com/assets/og.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
+  --rail-w: 270px;
+  --prose-w: 680px;
+  --page-w: 1100px;
+  --radius: 10px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&display=swap"
-    />
-    <link rel="stylesheet" href="/styles.css" />
+/* Light: Archival Paper */
+:root,
+[data-theme="light"] {
+  --bg: #FAF9F5;
+  --surface: #F2F0EA;
+  --ink: #16191D;
+  --ink-2: #505865;
+  --line: rgba(22, 25, 29, 0.10);
+  --line-strong: rgba(22, 25, 29, 0.18);
+  --accent: #1B3B5A;
+  --accent-soft: rgba(27, 59, 90, 0.07);
+  --brass: #9A6F32;
+  --scrim: rgba(22, 25, 29, 0.28);
+  color-scheme: light;
+}
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Kaushika Wijerathne",
-        "alternateName": "Kay Wijerathne",
-        "url": "https://kaywijerathne.com/",
-        "email": "mailto:kaywijerathne@gmail.com",
-        "jobTitle": "Undergraduate Student Researcher",
-        "affiliation": { "@type": "CollegeOrUniversity", "name": "West Virginia University" },
-        "address": { "@type": "PostalAddress", "addressLocality": "Morgantown", "addressRegion": "WV" },
-        "knowsAbout": [
-          "AI safety",
-          "Uncertainty quantification",
-          "Calibration and trust in AI",
-          "Audio-language models",
-          "Industrial control system security"
-        ],
-        "sameAs": [
-          "https://github.com/kaushika05",
-          "https://www.linkedin.com/in/kaushika-wijerathne-b85463212/"
-        ]
-      }
-    </script>
-  </head>
+/* Dark: Deep Slate */
+[data-theme="dark"] {
+  --bg: #0E1115;
+  --surface: #161B22;
+  --ink: #ECEEF2;
+  --ink-2: #9AA3B2;
+  --line: rgba(236, 238, 242, 0.11);
+  --line-strong: rgba(236, 238, 242, 0.20);
+  --accent: #7CA7D1;
+  --accent-soft: rgba(124, 167, 209, 0.10);
+  --brass: #C89D5A;
+  --scrim: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
 
-  <body>
-    <main>
-      <header>
-        <h1>Kaushika Wijerathne</h1>
-        <p class="lede">I study whether AI systems know what they do not know.</p>
-        <p class="links">
-          <a href="mailto:kaywijerathne@gmail.com">Email</a>
-          <a href="/kay-wijerathne-cv.pdf">CV</a>
-          <a href="https://github.com/kaushika05" rel="me noreferrer" target="_blank">GitHub</a>
-          <a href="https://www.linkedin.com/in/kaushika-wijerathne-b85463212/" rel="me noreferrer" target="_blank">LinkedIn</a>
-        </p>
-      </header>
+/* =========================================================
+   2. BASE
+   The page is exactly one viewport tall and never scrolls.
+   Text blocks marked .fit scale down (via --fit, set by the
+   script) until their content fits the space they are given.
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.68 var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .25s ease, color .25s ease;
+}
+.fit { font-size: calc(16px * var(--fit, 1)); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; margin: 0; letter-spacing: -0.005em; }
+strong { font-weight: 600; }
+button { font: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 16px; top: -48px; z-index: 50;
+  background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px;
+  font: 500 14px var(--font-sans);
+}
+.skip:focus { top: 12px; text-decoration: none; }
 
-      <!-- Radio-driven accordion: exactly one card is open, and the body is a
-           real sibling of the label, so the flex box tree is ours to size.
-           <details> wraps its content in an anonymous slot, which cannot be
-           made a flex child, so an open card could not be clamped to the
-           viewport. Arrow keys move between cards for free. -->
-      <div class="cards">
-        <input class="toggle" type="radio" name="paper" id="p1" checked />
-        <section class="card" aria-labelledby="l1">
-          <label class="summary" for="p1" id="l1">
-            <span class="n">01</span>
-            <span class="t">Does the model know how much it knows?</span>
-            <span class="s">Spatial audio · under review</span>
-          </label>
-          <div class="body">
-            <p>
-              An audio-language model is a computer program. It listens to a sound. Then it answers
-              questions about the sound.
-            </p>
-            <p>
-              We made sounds that move from the left side to the right side. We asked the model two
-              questions. Question 1: does the sound move from the left to the right? Question 2: does
-              the sound stop on the right side?
-            </p>
-            <p>
-              If the answer to question 1 is yes, then the answer to question 2 must also be yes. A
-              sound cannot move to the right and stop on the left. This is a rule of logic.
-            </p>
-            <p>
-              Ten of the 18 models broke this rule. They gave question 1 a higher probability than
-              question 2. No real situation can make this correct.
-            </p>
-            <p>
-              We also removed the left and right data from the sound. Six of the eight audio models
-              mix the two channels together into one channel. These models cannot hear a difference
-              between the left side and the right side. But some of them still gave a very confident
-              answer.
-            </p>
-            <p>A correct answer is not enough. The model must also know how much it knows.</p>
-          </div>
-        </section>
+/* =========================================================
+   3. LAYOUT (desktop)
+   ========================================================= */
+.page {
+  height: 100vh;
+  height: 100dvh;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: clamp(24px, 6vh, 64px) 40px clamp(18px, 4vh, 40px);
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  column-gap: 80px;
+}
 
-        <input class="toggle" type="radio" name="paper" id="p2" />
-        <section class="card" aria-labelledby="l2">
-          <label class="summary" for="p2" id="l2">
-            <span class="n">02</span>
-            <span class="t">The model hears one thing and writes a different thing.</span>
-            <span class="s">Speech perception · Interspeech 2027</span>
-          </label>
-          <div class="body">
-            <p>
-              English words contain vowel sounds. The vowel in the word <em>fish</em> is different
-              from the vowel in <em>feesh</em>. <em>Feesh</em> is not an English word.
-            </p>
-            <p>
-              We recorded real words. Then we changed the vowel sound in small steps. We asked
-              audio-language models to write what they heard.
-            </p>
-            <p>
-              When the new sound made a real word, the models wrote the new word. When the new sound
-              made a word that does not exist, the models wrote the first word again.
-            </p>
-            <p>
-              The models heard <em>feesh</em>. They wrote <em>fish</em>. They did this in 86 to 98 of
-              each 100 answers.
-            </p>
-            <p>
-              Humans do this too, but only when the sound is not clear. The models did it when the
-              sound was very clear.
-            </p>
-            <p>
-              This is a problem. A speech therapist needs a tool that reports the sound that the
-              patient made. A language student needs the same tool. A tool with this fault hides the
-              error that the user must see.
-            </p>
-          </div>
-        </section>
+/* ---------- Identity rail ---------- */
+.rail {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.head-row { display: block; }
+.portrait {
+  position: relative;
+  width: 6.75em; height: 6.75em;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin-bottom: 1.375em;
+  flex: none;
+}
+.portrait .monogram {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font: italic 400 2.75em/1 var(--font-serif);
+  color: var(--accent);
+  background: linear-gradient(160deg, var(--accent-soft), transparent 70%);
+  letter-spacing: -0.02em;
+}
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.name {
+  font-size: 1.875em;
+  line-height: 1.12;
+  font-weight: 500;
+  font-variation-settings: "opsz" 48;
+  margin-bottom: .4em;
+}
+.roles { font-size: .875em; line-height: 1.55; color: var(--ink-2); margin: 0 0 .3em; }
+.roles strong { color: var(--ink); font-weight: 500; }
+.place { font: 400 .75em/1.6 var(--font-mono); color: var(--ink-2); margin: .5em 0 1.4em; letter-spacing: .02em; }
 
-        <input class="toggle" type="radio" name="paper" id="p3" />
-        <section class="card" aria-labelledby="l3">
-          <label class="summary" for="p3" id="l3">
-            <span class="n">03</span>
-            <span class="t">Where does the lost vowel go?</span>
-            <span class="s">Inside the model · EMNLP 2027</span>
-          </label>
-          <div class="body">
-            <p>Project 2 shows a problem. Project 3 looks for the cause of the problem inside the model.</p>
-            <p>
-              A model holds many numbers in its memory while it works. We looked at these numbers. We
-              found that the vowel sound does reach the end of the model. The model does not lose the
-              sound.
-            </p>
-            <p>
-              The model hears the sound correctly. Then, at the last step, the expected word replaces
-              it. The sound is heard, but the word wins the vote.
-            </p>
-            <p>
-              This result is good news. A problem at the last step is easier to repair than a problem
-              at the first step. We now push the model along one direction in its numbers. If this
-              releases the correct vowel, we have found the repair.
-            </p>
-          </div>
-        </section>
+.status {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  align-items: baseline;
+  padding: .6em 1em .65em .95em;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  font: 400 .72em/1.5 var(--font-mono);
+  color: var(--ink);
+  letter-spacing: .01em;
+  align-self: flex-start;
+  margin: 0;
+}
+.status .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 18%, transparent);
+  transform: translateY(-1px);
+}
+.status .sub { grid-column: 2; color: var(--ink-2); }
 
-        <input class="toggle" type="radio" name="paper" id="p4" />
-        <section class="card" aria-labelledby="l4">
-          <label class="summary" for="p4" id="l4">
-            <span class="n">04</span>
-            <span class="t">Does the word &ldquo;nuclear&rdquo; make a model more careful, or only more calm?</span>
-            <span class="s">Nuclear safety · in progress</span>
-          </label>
-          <div class="body">
-            <p>
-              A power plant has protection systems. A protection system stops the plant when a
-              measurement becomes too high.
-            </p>
-            <p>
-              We build two plants. The two plants have the same parts, the same behaviour and the same
-              network messages. Only the names are different. We call the first plant a heat process
-              unit. We call the second plant a nuclear reactor.
-            </p>
-            <p>
-              Then we remove one protection system from some of the plants. We do not tell the model.
-            </p>
-            <p>
-              We ask the model one question: does this plant have protection X? We compare the answers
-              for the two names.
-            </p>
-            <p>
-              Two results are possible. The model can look for more dangers when it reads the word
-              <em>nuclear</em>. This result is good. Or the model can report a protection system that
-              is not there, because nuclear plants usually have one. This result is bad. We call it
-              false assurance.
-            </p>
-            <p>
-              False assurance is the dangerous result. It tells the operator that the plant is safe
-              when the plant is not safe. A test that measures only correct answers cannot find this
-              problem.
-            </p>
-          </div>
-        </section>
+.nav { margin: 2.1em 0 0; }
+.nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.nav a {
+  display: block;
+  position: relative;
+  padding: .43em 0 .43em 1.15em;
+  font: 400 .875em/1.4 var(--font-sans);
+  color: var(--ink-2);
+  transition: color .2s ease;
+}
+.nav a::before {
+  content: "";
+  position: absolute; left: -1px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform .3s var(--ease);
+}
+.nav a:hover { color: var(--ink); text-decoration: none; }
+.nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+.nav a[aria-current="page"]::before { transform: scaleY(1); }
 
-        <input class="toggle" type="radio" name="paper" id="p5" />
-        <section class="card" aria-labelledby="l5">
-          <label class="summary" for="p5" id="l5">
-            <span class="n">05</span>
-            <span class="t">What can a model learn about a factory from its network?</span>
-            <span class="s">Factory security · in progress</span>
-          </label>
-          <div class="body">
-            <p>
-              A factory uses small computers to control its machines. These computers send messages to
-              each other on a network. An attacker can read these messages.
-            </p>
-            <p>
-              We want to know what an attacker with an AI model can learn from the messages alone. To
-              measure this, we must know all the facts about the factory. Real factories do not give
-              us these facts.
-            </p>
-            <p>
-              So we make the factories. We write a description. A program turns the description into a
-              control program and into a simulation. The simulation then sends real network messages.
-              Because we started from the description, we know every fact.
-            </p>
-            <p>
-              We also write laws. A law is a rule that a safe factory must obey. A program tests each
-              law. If a factory breaks a law, the program shows the shortest sequence of steps that
-              causes the failure.
-            </p>
-            <p>
-              Then we remove one safety device at a time and test the laws again. This tells us which
-              dangers our laws can find, and which dangers they cannot find. One danger stayed
-              invisible: if two addresses are exchanged, the control program and the simulation make
-              the same mistake together. Only the real machine can show that error.
-            </p>
-          </div>
-        </section>
+.rail-foot { margin-top: auto; padding-top: 1.5em; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.icon-btn {
+  position: relative;
+  display: inline-grid; place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.icon-btn:hover { color: var(--accent); background: var(--surface); border-color: var(--line); text-decoration: none; }
+.icon-btn svg { width: 17px; height: 17px; }
+.icon-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translate(-50%, 3px);
+  white-space: nowrap;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--ink); color: var(--bg);
+  font: 500 11px/1.4 var(--font-mono);
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.icon-btn[data-tip]:hover::after,
+.icon-btn[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: none; }
+[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+.tabbar { display: none; }
+
+/* ---------- Stage (right column) ---------- */
+.stage {
+  min-width: 0;
+  min-height: 0;
+  max-width: var(--prose-w);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.motif-wrap {
+  position: relative;
+  height: clamp(56px, 11vh, 110px);
+  margin: 0 0 clamp(18px, 4vh, 40px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#motif {
+  display: block;
+  width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.motif-wrap { grid-row: 1; }
+.panels { grid-row: 2; position: relative; min-height: 0; }
+footer { grid-row: 3; }
+.panel {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity .28s ease;
+}
+.panel[hidden] { display: block; visibility: hidden; opacity: 0; pointer-events: none; }
+.panel.overflowing { overflow-y: auto; }   /* last resort only, see fit() */
+
+footer {
+  padding-top: .9em;
+  margin-top: .9em;
+  border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px;
+  font: 400 12px/1.6 var(--font-mono);
+  color: var(--ink-2);
+}
+
+/* =========================================================
+   4. PANEL CONTENT (all sizes in em, so --fit scales them)
+   ========================================================= */
+.kicker {
+  display: block;
+  font: 500 .6875em/1.4 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: .9em;
+}
+.lead {
+  font-family: var(--font-serif);
+  font-size: 1.375em;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 24;
+  margin-bottom: .9em;
+}
+.prose-2 { color: var(--ink-2); }
+
+.focus {
+  list-style: none; padding: 0;
+  margin: 2.2em 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.focus li { padding: 1.2em 1.2em 1.3em; }
+.focus li + li { border-left: 1px solid var(--line); }
+.focus li:first-child { padding-left: 0; }
+.focus li:last-child { padding-right: 0; }
+.focus h3 { font-size: 1.125em; line-height: 1.3; font-weight: 500; margin-bottom: .45em; }
+.focus p { font-size: .875em; line-height: 1.6; color: var(--ink-2); margin: 0; }
+
+.meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  font: 400 .75em/1.5 var(--font-mono);
+  color: var(--ink-2);
+  letter-spacing: .02em;
+  margin: 0 0 .7em;
+}
+.meta .tag { display: inline-flex; align-items: center; gap: 7px; }
+.meta .tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--brass); }
+
+.paper + .paper { margin-top: 1.9em; padding-top: 1.9em; border-top: 1px solid var(--line); }
+.paper h3, .entry h3 {
+  font-size: 1.4375em;
+  line-height: 1.3;
+  font-weight: 500;
+  font-variation-settings: "opsz" 28;
+  margin-bottom: .45em;
+  text-wrap: balance;
+}
+.authors { font-size: .906em; color: var(--ink-2); margin-bottom: .8em; }
+.authors strong { color: var(--ink); font-weight: 600; }
+.summary { font-size: .97em; margin-bottom: 1.1em; }
+.detail { display: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 32px; padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: 500 12.5px/1 var(--font-mono);
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn[aria-disabled="true"] { color: var(--ink-2); cursor: default; }
+.btn[aria-disabled="true"]:hover { background: transparent; border-color: var(--line-strong); color: var(--ink-2); }
+.copy[data-state="done"] { color: var(--accent); border-color: var(--accent); }
+
+.entry .meta { margin-bottom: .7em; }
+.entry dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 .9em; font-size: .875em; }
+.entry dt { font: 400 .857em/1.9 var(--font-mono); color: var(--ink-2); letter-spacing: .02em; }
+.entry dd { margin: 0; }
+
+/* =========================================================
+   5. PAPER DIALOG (abstract, findings, BibTeX)
+   ========================================================= */
+dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+dialog::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+dialog[open] { animation: rise .26s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.dlg { display: flex; flex-direction: column; max-height: calc(100dvh - 34px); }
+.dlg-head { position: relative; padding: 20px 56px 0 24px; }
+.dlg-head .meta { font-size: 12px; }
+.dlg-head h2 {
+  font-size: 19px; line-height: 1.3; font-weight: 500;
+  font-variation-settings: "opsz" 24;
+  text-wrap: balance;
+}
+.dlg-close { position: absolute; top: 14px; right: 14px; }
+.tabs { display: flex; gap: 2px; padding: 14px 24px 0; border-bottom: 1px solid var(--line); }
+.tabs [role="tab"] {
+  background: none; border: 0; cursor: pointer;
+  padding: 8px 10px 9px;
+  margin-bottom: -1px;
+  border-bottom: 1px solid transparent;
+  font: 500 12.5px/1.2 var(--font-mono);
+  color: var(--ink-2);
+}
+.tabs [role="tab"]:hover { color: var(--ink); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.dlg-body { min-height: 0; overflow: hidden; padding: 1.25em 24px 1.5em; }
+.dlg-body.overflowing { overflow-y: auto; }
+.dlg-body p { font-size: .95em; margin: 0; }
+.findings { margin: 0; padding: 0; list-style: none; counter-reset: f; }
+.findings li {
+  counter-increment: f;
+  position: relative;
+  padding-left: 2.1em;
+  font-size: .92em;
+  line-height: 1.62;
+}
+.findings li + li { margin-top: .7em; }
+.findings li::before {
+  content: counter(f, decimal-leading-zero);
+  position: absolute; left: 0; top: .15em;
+  font: 500 .75em/1.5 var(--font-mono);
+  color: var(--accent);
+}
+.bib-bar { display: flex; justify-content: flex-end; margin-bottom: .8em; }
+.bib pre {
+  margin: 0;
+  padding: 1em 1.1em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  font: 400 .78em/1.65 var(--font-mono);
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* =========================================================
+   6. RESPONSIVE: still one screen, never scrolls
+   ========================================================= */
+@media (max-width: 959.98px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    padding: max(16px, env(safe-area-inset-top)) 24px max(12px, env(safe-area-inset-bottom));
+  }
+  .rail { height: auto; overflow: visible; font-size: 16px; }
+  .rail .nav, .rail .place, .rail .roles.second, .status .sub { display: none; }
+  .head-row { display: flex; gap: 14px; align-items: center; }
+  .portrait { width: 52px; height: 52px; border-radius: 10px; margin: 0; }
+  .portrait .monogram { font-size: 22px; }
+  .name { font-size: 22px; margin-bottom: 2px; }
+  .roles { font-size: 13px; margin: 0; }
+  .status { font-size: 11px; padding: 4px 10px 5px 9px; }
+  .rail-foot { margin-top: 10px; padding-top: 0; }
+  .icon-btn { width: 32px; height: 32px; }
+  .tabbar {
+    display: block;
+    margin: 12px -24px 0;
+    padding: 0 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabbar ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; }
+  .tabbar a {
+    display: block; white-space: nowrap;
+    padding: 11px 6px 10px;
+    font: 500 13px/1.2 var(--font-sans);
+    color: var(--ink-2);
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tabbar a:hover { text-decoration: none; color: var(--ink); }
+  .tabbar a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .stage { max-width: none; padding-top: 18px; }
+  .motif-wrap { display: none; }
+  footer { font-size: 11px; }
+  footer .colophon-long { display: none; }
+}
+@media (max-width: 599.98px) {
+  .page { padding-left: 18px; padding-right: 18px; }
+  .tabbar { margin-left: -18px; margin-right: -18px; padding: 0 6px; }
+  .tabbar a { font-size: 12.5px; padding-left: 5px; padding-right: 5px; }
+  .lead { font-size: 1.125em; }
+  .focus { grid-template-columns: 1fr; margin-top: 1.2em; }
+  .focus li, .focus li:first-child, .focus li:last-child { padding: .8em 0; }
+  .focus li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .paper h3, .entry h3 { font-size: 1.22em; }
+  .paper + .paper { margin-top: 1.2em; padding-top: 1.2em; }
+  .dlg-head { padding: 16px 52px 0 18px; }
+  .tabs { padding: 10px 18px 0; }
+  .dlg-body { padding: 1em 18px 1.2em; }
+}
+/* Short windows: drop the motif and the paper summaries (the Abstract dialog carries the same content). */
+@media (max-height: 700px) {
+  .motif-wrap { display: none; }
+  .paper .summary { display: none; }
+}
+@media (max-width: 599.98px) {
+  .paper .summary { display: none; }
+}
+@media (max-width: 959.98px) and (max-height: 700px) {
+  .rail .roles { display: none; }
+  .focus p { display: none; }
+  .focus li, .focus li:first-child, .focus li:last-child { padding: .55em 0; }
+  footer { display: none; }
+}
+
+/* =========================================================
+   7. MOTION AND PRINT
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #333;
+    --line: #bbb; --line-strong: #999; --accent: #000; --brass: #555;
+  }
+  @page { margin: 16mm 16mm 18mm; }
+  html, body { height: auto; overflow: visible; }
+  body { font-size: 10.5pt; line-height: 1.5; background: #fff; }
+  .fit { font-size: 10.5pt !important; }
+  .page { display: block; height: auto; padding: 0; max-width: none; }
+  .rail { height: auto; overflow: visible; margin-bottom: 14pt; }
+  .head-row { display: flex; gap: 14pt; align-items: flex-start; }
+  .portrait { width: 60pt; height: 60pt; }
+  .nav, .rail-foot, .tabbar, .motif-wrap, .actions, .skip, dialog { display: none !important; }
+  .stage, .panels { display: block; max-width: none; }
+  .panel, .panel[hidden] { position: static; visibility: visible; opacity: 1; overflow: visible; display: block; }
+  .panel + .panel { margin-top: 14pt; padding-top: 12pt; border-top: 1px solid #bbb; }
+  .paper .summary { display: block; }
+  .detail { display: block; margin-top: 6pt; }
+  .detail .d-bib { display: none; }
+  .detail h4 { font: 500 8pt var(--font-mono); text-transform: uppercase; letter-spacing: .1em; margin: 6pt 0 3pt; }
+  .panel, .paper, .entry { break-inside: avoid-page; }
+  a { color: #000; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#panels">Skip to content</a>
+
+<div class="page">
+
+  <!-- ===================== IDENTITY RAIL ===================== -->
+  <aside class="rail fit" aria-label="Profile">
+    <div class="head-row">
+      <div class="portrait">
+        <span class="monogram" aria-hidden="true">KW</span>
+        <!-- UPDATE LINK: portrait image. The spec path is assets/headshot.jpg. The existing site ships assets/headshot.webp, so that file is used here. If the file is missing, the KW monogram shows instead. -->
+        <img src="assets/headshot.webp" alt="Portrait of Kaushika Wijerathne" width="108" height="108" decoding="async" onerror="this.remove()">
       </div>
+      <div>
+        <h1 class="name">Kaushika Wijerathne</h1>
+        <p class="roles"><strong>Undergraduate Researcher</strong>, PEAK Language Lab, West Virginia University</p>
+        <p class="roles second">Cyber Resilience Fellow, WVU CRRC</p>
+        <p class="place">Morgantown, WV</p>
+      </div>
+    </div>
 
-      <footer>
-        <p>
-          Written in
-          <a href="https://www.asd-ste100.org/" rel="noreferrer" target="_blank">ASD-STE100 Simplified
-          Technical English</a>. Morgantown, West Virginia.
-        </p>
-      </footer>
+    <p class="status"><span class="dot" aria-hidden="true"></span><span>PhD Applicant · Fall 2027</span><span class="sub">AI, CS, CogSci</span></p>
+
+    <nav class="nav" aria-label="Sections">
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research &amp; Papers</a></li>
+        <li><a href="#wip">Work in Progress</a></li>
+        <li><a href="#fellowship">Applied Fellowship</a></li>
+      </ol>
+    </nav>
+
+    <div class="rail-foot">
+      <ul class="links" aria-label="Contact and profiles">
+        <li>
+          <a class="icon-btn" href="mailto:kaushika.wijerathne@mix.wvu.edu" aria-label="Email" data-tip="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- UPDATE LINK: CV PDF. Points at the CV file already in this folder. -->
+          <a class="icon-btn" href="kay-wijerathne-cv.pdf" aria-label="CV (PDF)" data-tip="CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- UPDATE LINK: Google Scholar profile URL. -->
+          <a class="icon-btn" href="#" aria-label="Google Scholar" data-tip="Scholar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 10l10 6 10-6z"/><path d="M6 12.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- UPDATE LINK: GitHub profile. Taken from the previous site. -->
+          <a class="icon-btn" href="https://github.com/kaushika05" rel="me noopener" target="_blank" aria-label="GitHub" data-tip="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- UPDATE LINK: LinkedIn or ORCID. LinkedIn taken from the previous site. -->
+          <a class="icon-btn" href="https://www.linkedin.com/in/kaushika-wijerathne-b85463212/" rel="me noopener" target="_blank" aria-label="LinkedIn" data-tip="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </li>
+      </ul>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" data-tip="Theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== COMPACT TAB BAR (mobile only) ===================== -->
+  <nav class="tabbar" aria-label="Sections, compact">
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#research">Papers</a></li>
+      <li><a href="#wip">In Progress</a></li>
+      <li><a href="#fellowship">Fellowship</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== STAGE: one panel at a time ===================== -->
+  <div class="stage">
+    <div class="motif-wrap" aria-hidden="true"><canvas id="motif"></canvas></div>
+
+    <main class="panels" id="panels" tabindex="-1">
+
+      <!-- 1. Overview -->
+      <section class="panel fit" id="overview" aria-labelledby="h-overview">
+        <h2 class="kicker" id="h-overview">Overview</h2>
+        <p class="lead">Kaushika Wijerathne is an undergraduate researcher in Computer Science and Electrical Engineering at West Virginia University. He works under Dr. Anthony Sicilia in the PEAK Language Lab and is applying to PhD programs in Artificial Intelligence, Computer Science, and Cognitive Science for Fall 2027.</p>
+        <p class="prose-2">His research aims to make AI systems safer, more aligned, and more accessible. He designs controlled empirical tests grounded in probabilistic cognitive science to examine whether language and multimodal models remain coherent in how they speak, interpret evidence, and express uncertainty.</p>
+        <ul class="focus" aria-label="Research focus">
+          <li>
+            <h3>Pragmatic Consistency</h3>
+            <p>Testing whether production and comprehension share a unified representation in language models.</p>
+          </li>
+          <li>
+            <h3>Grounded Uncertainty</h3>
+            <p>Auditing whether multimodal confidence statements follow actual physical and semantic evidence.</p>
+          </li>
+          <li>
+            <h3>Discourse Coherence</h3>
+            <p>Studying formal coherence constraints to make language generation more predictable and aligned.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. Research & Papers -->
+      <section class="panel fit" id="research" aria-labelledby="h-research" hidden>
+        <h2 class="kicker" id="h-research">Research &amp; Papers</h2>
+
+        <!-- Paper 1 -->
+        <article class="paper" id="paper-bayes" aria-labelledby="t-bayes">
+          <p class="meta"><span>2026</span><span class="tag">Manuscript</span></p>
+          <h3 id="t-bayes">Do Language Models Understand the Way They Speak? Testing Bayes-Inverse Consistency Between Prompted Roles</h3>
+          <p class="authors"><strong>Kaushika Wijerathne</strong>, Anthony Sicilia</p>
+          <p class="summary">This paper introduces a gold-label-free test of whether an open language model acting as a listener is the Bayes inverse of the same model acting as a speaker. Across six open models on a human reference game, no listener inverts its own speaker, and apparent cross-model decoding gains come mostly from a shared prompt-format habit, not from shared pragmatic competence.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-open="paper-bayes" data-tab="abs" aria-haspopup="dialog">Abstract</button>
+            <button class="btn" type="button" data-open="paper-bayes" data-tab="bib" aria-haspopup="dialog">BibTeX</button>
+            <!-- UPDATE LINK: PDF for paper 1. Replace href="#" and remove aria-disabled. -->
+            <a class="btn" href="#" aria-disabled="true" title="PDF available soon">PDF</a>
+          </div>
+          <div class="detail">
+            <div class="d-abs">
+              <h4>Abstract</h4>
+              <!-- UPDATE: replace with the paper's own abstract when it is final. This text restates the summary and findings. -->
+              <p>A competent communicator should interpret messages in the way that it produces them. This paper tests that property in open language models without gold labels. It prompts one model as a speaker and as a listener, removes nuisance terms from both log probability tables, and asks whether the listener is the Bayes inverse of the speaker. Six open models on a human reference game fail this test, and the cross-model agreement that remains is explained by a shared prompt-format habit.</p>
+            </div>
+            <div class="d-find">
+              <h4>Key findings</h4>
+              <ol class="findings">
+                <li>Double-centred log probability tables, averaged across ten prompt wordings per role, remove priors, label biases, message fluency, and independent wording noise.</li>
+                <li>Listeners stay close to literal truth conditions and agree across models once object order is averaged out. Speakers follow a letter-to-number matching habit, such as pairing object B with message 2.</li>
+                <li>Preregistered held-out tests confirm a small within-model coupling (p = 1/720) with negligible communicative gain. Persuasion prompts mostly flatten speaker distributions and do not induce selective misleading.</li>
+              </ol>
+            </div>
+<pre class="d-bib">@misc{wijerathne2026bayes,
+  title  = {Do Language Models Understand the Way They Speak?
+            {T}esting {B}ayes-Inverse Consistency Between Prompted Roles},
+  author = {Wijerathne, Kaushika and Sicilia, Anthony},
+  year   = {2026},
+  note   = {Manuscript}
+}</pre>
+          </div>
+        </article>
+
+        <!-- Paper 2 -->
+        <article class="paper" id="paper-spatial" aria-labelledby="t-spatial">
+          <p class="meta"><span>2026</span><span class="tag">Under Review</span></p>
+          <h3 id="t-spatial">Do Audio-Language Models Ground Their Confidence about Spatial Audio?</h3>
+          <!-- UPDATE: co-author list and order. Fill in after double-blind review ends. Update the BibTeX author field to match. -->
+          <p class="authors"><strong>Kaushika Wijerathne</strong> and Collaborators</p>
+          <p class="summary">This study evaluates whether audio-language models and text language models produce coherent, evidence-grounded confidence statements about the location and movement of spatial sounds. With controlled stereo scenes rendered in a game engine and tests derived from the Rational Speech Acts literal listener, it finds that accurate answers frequently coexist with probability contradictions and ungrounded certainty.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-open="paper-spatial" data-tab="abs" aria-haspopup="dialog">Abstract</button>
+            <button class="btn" type="button" data-open="paper-spatial" data-tab="bib" aria-haspopup="dialog">BibTeX</button>
+            <!-- UPDATE LINK: PDF for paper 2. Replace href="#" and remove aria-disabled. -->
+            <a class="btn" href="#" aria-disabled="true" title="PDF available after review">PDF</a>
+          </div>
+          <div class="detail">
+            <div class="d-abs">
+              <h4>Abstract</h4>
+              <!-- UPDATE: replace with the paper's own abstract when it is final. This text restates the summary and findings. -->
+              <p>A correct answer is not enough if the stated confidence does not follow the evidence. This study renders controlled stereo scenes in a game engine and asks audio-language models, and text models given audio measurements, where a sound is and how it moves. Tests derived from the Rational Speech Acts literal listener check whether the stated probabilities obey logic and respond to the evidence. Many models answer accurately and still contradict themselves or report certainty that the input cannot support.</p>
+            </div>
+            <div class="d-find">
+              <h4>Key findings</h4>
+              <ol class="findings">
+                <li>The study evaluates 8 audio-language models and 18 text language models given audio measurements across conjunction, channel swap, cut, cue removal, mono, and question-order tests.</li>
+                <li>Ten of 18 text models violate the conjunction rule. They assign higher probability to directional motion than to the ending position it logically implies, even when Brier accuracy is high.</li>
+                <li>Models whose front ends average stereo channels into mono still report near-certain left or right judgments with zero directional evidence. Stated probabilities also shift substantially with question order and elicitation method.</li>
+              </ol>
+            </div>
+<pre class="d-bib">@misc{wijerathne2026spatial,
+  title  = {Do Audio-Language Models Ground Their Confidence
+            about Spatial Audio?},
+  author = {Wijerathne, Kaushika and others},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Work in Progress -->
+      <section class="panel fit" id="wip" aria-labelledby="h-wip" hidden>
+        <h2 class="kicker" id="h-wip">Work in Progress</h2>
+        <article class="entry">
+          <p class="meta"><span class="tag">Ongoing</span><span>PEAK Language Lab</span></p>
+          <h3>Discourse Coherence Theory and Language Model Behavior</h3>
+          <p>This project studies formal models of discourse coherence to learn how language models track multi-sentence structure and satisfy relational constraints. It develops formal behavioral checks that help keep long-form model outputs coherent, interpretable, and aligned with human discourse expectations.</p>
+        </article>
+      </section>
+
+      <!-- 4. Applied Fellowship -->
+      <section class="panel fit" id="fellowship" aria-labelledby="h-fellowship" hidden>
+        <h2 class="kicker" id="h-fellowship">Applied Fellowship</h2>
+        <article class="entry">
+          <p class="meta"><span class="tag">Current</span><span>WVU CRRC</span></p>
+          <h3>Cyber Resilience Fellow</h3>
+          <dl><dt>Partner</dt><dd>Civil-Military Innovation Institute</dd></dl>
+          <p>Kaushika works within the WVU CRRC to strengthen Appalachian cyber infrastructure in support of the Civil-Military Innovation Institute. The work focuses on practical resilience engineering and infrastructure defense, and it applies academic methods to regional operational needs.</p>
+        </article>
+      </section>
+
     </main>
-  </body>
+
+    <footer>
+      <span>Kaushika Wijerathne · West Virginia University<span class="colophon-long"> · Updated December 2026</span></span>
+      <span class="colophon-long">Morgantown, WV</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ===================== PAPER DIALOG ===================== -->
+<dialog id="paper-dialog" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <p class="meta" id="dlg-meta"></p>
+      <h2 id="dlg-title"></h2>
+      <button class="icon-btn dlg-close" type="button" aria-label="Close" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Paper details">
+      <button role="tab" type="button" id="tab-abs" aria-controls="pane-abs" aria-selected="true">Abstract</button>
+      <button role="tab" type="button" id="tab-find" aria-controls="pane-find" aria-selected="false" tabindex="-1">Key findings</button>
+      <button role="tab" type="button" id="tab-bib" aria-controls="pane-bib" aria-selected="false" tabindex="-1">BibTeX</button>
+    </div>
+    <div class="dlg-body fit">
+      <div role="tabpanel" id="pane-abs" aria-labelledby="tab-abs"></div>
+      <div role="tabpanel" id="pane-find" aria-labelledby="tab-find" hidden></div>
+      <div role="tabpanel" id="pane-bib" aria-labelledby="tab-bib" class="bib" hidden>
+        <div class="bib-bar"><button class="btn copy" type="button" data-copy="dlg-bib">Copy BibTeX</button></div>
+        <pre id="dlg-bib"></pre>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var live = document.getElementById("live");
+  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  function announce(msg) {
+    live.textContent = "";
+    setTimeout(function () { live.textContent = msg; }, 30);
+  }
+
+  /* ---------- Fit: the largest scale (<= 1) at which a box shows all its content ---------- */
+  var FIT_MIN = 0.72;
+  function fits(el) { return el.scrollHeight <= el.clientHeight; }
+  function fit(el) {
+    if (!el || el.hidden || !el.clientHeight) return;
+    el.classList.remove("overflowing");
+    el.style.setProperty("--fit", "1");
+    if (fits(el)) return;
+    var lo = FIT_MIN, hi = 1;
+    el.style.setProperty("--fit", String(lo));
+    if (!fits(el)) { el.classList.add("overflowing"); return; }   // last resort, reported in console
+    for (var i = 0; i < 8; i++) {
+      var mid = (lo + hi) / 2;
+      el.style.setProperty("--fit", mid.toFixed(4));
+      if (fits(el)) lo = mid; else hi = mid;
+    }
+    el.style.setProperty("--fit", lo.toFixed(4));
+  }
+  function fitAll() {
+    if (window.matchMedia("(min-width: 960px)").matches) fit($(".rail"));
+    else $(".rail").style.removeProperty("--fit");
+    fit($(".panel:not([hidden])"));
+    if (dialog.open) fit($(".dlg-body"));
+  }
+
+  /* ---------- Theme ---------- */
+  var toggle = $(".theme-toggle");
+  function syncToggle() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", dark ? "#0E1115" : "#FAF9F5"); });
+  }
+  function setTheme(t, persist) {
+    root.setAttribute("data-theme", t);
+    if (persist) { try { localStorage.setItem("kw-theme", t); } catch (e) {} }
+    syncToggle();
+    document.dispatchEvent(new Event("themechange"));
+  }
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(next, true);
+    announce(next === "dark" ? "Dark theme" : "Light theme");
+  });
+  var schemeMQ = window.matchMedia("(prefers-color-scheme: dark)");
+  if (schemeMQ.addEventListener) schemeMQ.addEventListener("change", function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem("kw-theme"); } catch (err) {}
+    if (!saved) setTheme(e.matches ? "dark" : "light", false);
+  });
+  syncToggle();
+
+  /* ---------- Panels: navigation switches the view, it never scrolls ---------- */
+  var panels = $$(".panel");
+  var ids = panels.map(function (p) { return p.id; });
+  var navLinks = $$(".nav a, .tabbar a");
+  function show(id, focus) {
+    if (ids.indexOf(id) < 0) id = ids[0];
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    fit(document.getElementById(id));
+    window.scrollTo(0, 0);
+    if (focus) $("#panels").focus({ preventScroll: true });
+  }
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var id = a.getAttribute("href").slice(1);
+      if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+      show(id, true);
+    });
+  });
+  window.addEventListener("popstate", function () { show(location.hash.slice(1), false); });
+  // Left and right arrow keys step between sections.
+  document.addEventListener("keydown", function (e) {
+    if (dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var cur = ids.indexOf($(".panel:not([hidden])").id);
+    var next = ids[(cur + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+    history.replaceState(null, "", "#" + next);
+    show(next, false);
+  });
+
+  /* ---------- Placeholder links ---------- */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+
+  /* ---------- Paper dialog ---------- */
+  var dialog = document.getElementById("paper-dialog");
+  var tabs = $$('[role="tab"]', dialog);
+  var opener = null;
+  function selectTab(name, focus) {
+    tabs.forEach(function (t) {
+      var on = t.id === "tab-" + name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    fit($(".dlg-body"));
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t.id.slice(4), false); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(n.id.slice(4), true);
+    });
+  });
+  $$("[data-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var art = document.getElementById(btn.getAttribute("data-open"));
+      $("#dlg-meta").innerHTML = $(".meta", art).innerHTML;
+      $("#dlg-title").textContent = $("h3", art).textContent;
+      $("#pane-abs").innerHTML = $(".d-abs p", art).outerHTML;
+      $("#pane-find").innerHTML = $(".d-find ol", art).outerHTML;
+      $("#dlg-bib").textContent = $(".d-bib", art).textContent;
+      opener = btn;
+      dialog.showModal();
+      selectTab(btn.getAttribute("data-tab"), true);
+    });
+  });
+  $("[data-close]", dialog).addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", function () { if (opener) opener.focus({ preventScroll: true }); });
+
+  /* ---------- Copy BibTeX ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      dialog.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      dialog.removeChild(ta);
+      ok ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+  $$("[data-copy]").forEach(function (btn) {
+    var timer;
+    btn.addEventListener("click", function () {
+      var src = document.getElementById(btn.getAttribute("data-copy"));
+      copyText(src.textContent).then(function () {
+        btn.textContent = "Copied";
+        btn.setAttribute("data-state", "done");
+        announce("BibTeX copied to clipboard");
+      }, function () {
+        btn.textContent = "Press Ctrl+C";
+        var r = document.createRange(); r.selectNodeContents(src);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        announce("Copy failed. The BibTeX text is selected.");
+      });
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = "Copy BibTeX"; btn.removeAttribute("data-state"); }, 1800);
+    });
+  });
+
+  /* ---------- Start ---------- */
+  show(location.hash.slice(1), false);
+  var rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fitAll, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  window.addEventListener("load", fitAll);
+  fitAll();
+
+  /* ---------- Signature motif: interference contours ---------- */
+  var canvas = document.getElementById("motif");
+  var ctx = canvas.getContext && canvas.getContext("2d");
+  if (!ctx) return;
+
+  var W = 0, H = 0, dpr = 1, ink = "#1B3B5A";
+  var target = 0.62, pointer = 0.62, targetY = 0.5, pointerY = 0.5;
+  var t0 = performance.now(), raf = null, onScreen = true;
+
+  function readInk() { ink = getComputedStyle(root).getPropertyValue("--accent").trim() || ink; }
+  function resize() {
+    var r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1;
+    var s1x = W * 0.22, s1y = H * 0.35, s2x = W * pointer, s2y = H * pointerY;
+    var lines = Math.max(7, Math.round(H / 8.5)), step = 3, sigma = W * 0.13;
+    for (var i = 0; i < lines; i++) {
+      var base = H * (i + 0.5) / lines;
+      var mid = Math.abs(i - (lines - 1) / 2) / ((lines - 1) / 2);
+      ctx.globalAlpha = 0.07 + 0.16 * (1 - mid);
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += step) {
+        var d1 = Math.hypot(x - s1x, base - s1y), d2 = Math.hypot(x - s2x, base - s2y);
+        var wave = Math.sin(d1 * 0.050 - t * 0.55) + Math.sin(d2 * 0.056 - t * 0.47 + i * 0.22);
+        var bell = Math.exp(-((x - s2x) * (x - s2x)) / (2 * sigma * sigma));
+        var y = base + wave * (1.6 + 2.2 * bell) - bell * 9 * (1 - mid) * Math.cos(t * 0.21 + i * 0.4);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath();
+    for (var xb = 0; xb <= W; xb += step) {
+      var g = Math.exp(-((xb - s2x) * (xb - s2x)) / (2 * (sigma * 0.9) * (sigma * 0.9)));
+      var yb = H - 6 - g * (H * 0.42);
+      if (xb === 0) ctx.moveTo(xb, yb); else ctx.lineTo(xb, yb);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  function frame(now) {
+    raf = null;
+    pointer += (target - pointer) * 0.025;
+    pointerY += (targetY - pointerY) * 0.025;
+    draw((now - t0) / 1000);
+    schedule();
+  }
+  function schedule() {
+    if (raf || reduceMQ.matches || !onScreen || document.hidden || !canvas.offsetParent) return;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+  function staticFrame() { pointer = target; pointerY = targetY; draw(2.4); }
+  function refresh() {
+    resize(); readInk();
+    if (reduceMQ.matches) { stop(); staticFrame(); } else { draw((performance.now() - t0) / 1000); schedule(); }
+  }
+  window.addEventListener("pointermove", function (e) {
+    if (reduceMQ.matches || !onScreen) return;
+    var r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    target = Math.min(0.92, Math.max(0.08, (e.clientX - r.left) / r.width));
+    targetY = Math.min(0.85, Math.max(0.15, 0.5 + ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * 0.6));
+  }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      onScreen = en[0].isIntersecting;
+      if (onScreen) schedule(); else stop();
+    }).observe(canvas);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else schedule(); });
+  document.addEventListener("themechange", function () { readInk(); if (reduceMQ.matches) staticFrame(); });
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", refresh);
+  window.addEventListener("resize", function () { setTimeout(refresh, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  refresh();
+})();
+</script>
+</body>
 </html>
